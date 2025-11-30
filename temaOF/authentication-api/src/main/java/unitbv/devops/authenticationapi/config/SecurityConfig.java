@@ -22,6 +22,7 @@ public class SecurityConfig {
         this.jwtAuthFilter = jwtAuthFilter;
         this.authenticationProvider = authenticationProvider;
     }
+
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
@@ -36,8 +37,7 @@ public class SecurityConfig {
                                 "/configuration/**",
                                 "/api/auth/register",
                                 "/api/auth/login",
-                                "/api/auth/token",
-                                "/api/health"
+                                "/api/auth/token"
                         ).permitAll()
                         .anyRequest().authenticated()
                 )
